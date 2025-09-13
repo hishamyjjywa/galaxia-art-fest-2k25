@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a1a;
+      --card-bg: #121224;
+      --text: #e0e0ff;
+      --accent: #9d50ff;
+      --accent-light: #b96fff;
+      --border: rgba(255, 255, 255, 0.05);
+      --hover: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-left {
+      flex: 1;
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+    }
+
+    .hero-right {
+      width: 120px;
+      height: 120px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+    }
+
+    .hero-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    /* --- CHANGED SIZES HERE --- */
+    .hero h2 {
+      font-size: 1.25rem; /* Reduced from 1.5rem */
+      margin-bottom: 0.5rem;
+      font-weight: 600; /* Slightly less bold */
+    }
+
+    .hero p {
+      color: #c0c0ff;
+      margin-bottom: 1rem;
+      font-size: 0.9rem; /* Reduced from 0.95rem */
+      line-height: 1.5; /* Added line height for better readability */
+    }
+    /* --- END CHANGES --- */
+
+    /* Latest Result Box - Simplified */
+    .latest-result {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .latest-result h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .latest-result .program-name {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .latest-result .winners {
+      font-size: 0.9rem;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+
+    /* Team Leaderboard */
+    .team-leaderboard {
+        margin-top: 2rem;
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-leaderboard h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .team-card {
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .team-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-card .name {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .team-card .position {
+        color: #aaa;
+        font-size: 0.85rem;
+    }
+
+    .team-card .points {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-top: 0.5rem;
+    }
+
+    /* All-Round Toppers */
+    .all-round-toppers {
+        margin-top: 2rem;
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .all-round-toppers h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .topper-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .topper-card {
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .topper-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .topper-card .name {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .topper-card .id {
+        color: #aaa;
+        font-size: 0.85rem;
+    }
+
+    .topper-card .points {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-top: 0.5rem;
+    }
+
+    /* Category-wise Results */
+    .category-results {
+        margin-top: 2rem;
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .category-results h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    /* Simple list for categories, as we don't have sub-categories like Ula, Bidaya etc. in the sample data */
+    .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .category-item {
+        flex: 1 1 300px; /* Adjusts width, minimum 300px */
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+    .category-item h4 {
+        margin-bottom: 0.75rem;
+        color: var(--accent-light);
+    }
+    .category-teams {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .category-team {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem;
+        border-radius: 4px;
+        background: rgba(255,255,255,0.02);
+    }
+
+
+    .quick-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .programs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .programs-table th,
+    .programs-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .programs-table th {
+      background: var(--card-bg);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .programs-table tbody tr:hover {
+      background: var(--card-bg);
+    }
+
+    .edit-btn {
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* Students Page Grid */
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .student-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .student-name {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .student-meta {
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+
+    .student-points {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    .panel {
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+      background: var(--card-bg);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #ccc;
+      display: none;
+    }
+
+    .pos {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
+    .pos.first { color: #fbb040; }
+    .pos.second { color: #67a1e8; }
+    .pos.third { color: #40c463; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      display: none;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 500px;
+      max-width: 90%;
+      border: 1px solid var(--border);
+    }
+
+    .modal h3 {
+      margin-bottom: 1rem;
+    }
+
+    .modal select, .modal input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .modal button {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin-right: 0.5rem;
+    }
+
+    .modal .btn {
+      background: var(--accent);
+      color: white;
+    }
+
+    .modal .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+
+    .grade-a { background-color: #4caf50; color: white; }
+    .grade-b { background-color: #ff9800; color: white; }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-right {
+        width: 100%;
+        height: auto;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">GALAXIA</div>
+    <nav class="nav-links">
+      <a href="#" data-page="home">Home</a>
+      <a href="#" data-page="programs">Programs</a>
+      <a href="#" data-page="students">Students</a>
+      <button id="adminBtn" class="btn">Admin Login</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-left">
+          <!-- --- CHANGED TEXT SIZE HERE --- -->
+          <h2>Welcome to GALAXIA</h2>
+          <p>Space-themed language & creativity programs. Leaderboard updates live as results change. Tip: Log in as admin to edit results.</p>
+          
+          <!-- Latest Result Box - Simplified -->
+          <div class="latest-result" id="latestResult">
+            <h3>Latest Program Results</h3>
+            <div class="program-name">Program 1: ḤIFẒ & QIRĀʾAH</div>
+            <div class="winners">
+              1st: THOUFEEQUE<br>
+              2nd: FAIROOZ RAHMAN<br>
+              3rd: ALI MUNTHASIR K F
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="galaxia.png" alt="Galaxia Logo" class="hero-logo" onerror="this.style.display='none';" />
+        </div>
+      </div>
+
+      <!-- Team Leaderboard -->
+      <div class="team-leaderboard">
+        <h3>Team Leaderboard</h3>
+        <div class="team-grid" id="leaderboard">
+          <!-- Team cards will be inserted here -->
+        </div>
+      </div>
+
+      <!-- All-Round Toppers -->
+      <div class="all-round-toppers">
+        <h3>All-Round Toppers</h3>
+        <div class="topper-list" id="toppers">
+          <!-- Topper cards will be inserted here -->
+        </div>
+      </div>
+
+      <!-- Category-wise Results -->
+      <div class="category-results">
+        <h3>Category-wise Team Results</h3>
+        <div class="category-list" id="categories">
+          <!-- Category items will be inserted here -->
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn" data-page="programs">View Programs</button>
+        <button class="btn" data-page="students">View Students</button>
+      </div>
+    </section>
+
+    <!-- Programs Page -->
+    <section id="programs" class="page">
+      <h2>Programs Results</h2>
+      <div class="controls">
+        <input type="text" id="programSearch" placeholder="Search program or student..." />
+        <button id="resetData" class="btn">Reset Sample Data</button>
+        <!-- Button to set all results to Nil - only visible when admin is logged in -->
+        <button id="setAllNil" class="btn" style="display:none;">Set All to Nil</button>
+      </div>
+      <table class="programs-table" id="programsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Program</th>
+            <th>Category</th>
+            <th>1st / 2nd / 3rd</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="programsTbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Students Page -->
+    <section id="students" class="page">
+      <h2>Students</h2>
+      <div class="students-grid" id="studentsGrid">
+        <!-- Student cards will be inserted here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalContainer" class="modal-backdrop"></div>
+
+  <script>
+    // Configuration
+    const ADMIN_PASSWORD = '044';
+    const FIRST_POINTS = 5, SECOND_POINTS = 3, THIRD_POINTS = 1, gradeA_POINTS = 5, gradeB_POINTS = 3;
+    
+    // --- Custom Points Calculation Helper ---
+    function getPoints(pos, grade) {
+      if (pos === 1 && grade === 'A') return 10;
+      if (pos === 1 && grade === 'B') return 8;
+      if (pos === 2 && grade === 'A') return 8;
+      if (pos === 2 && grade === 'B') return 6;
+      if (pos === 3 && grade === 'A') return 6;
+      if (pos === 3 && grade === 'B') return 4;
+      if (!pos && grade === 'A') return 5;
+      if (!pos && grade === 'B') return 3;
+      return 0;
+    }
+    
+    // --- Team Points Calculation ---
+    function calculateTeamPoints() {
+      const points = Object.fromEntries([...new Set(state.students.map(s => s.team))].map(t => [t, 0]));
+      const studentMap = Object.fromEntries(state.students.map(s => [s.id, s]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+        if (first && first !== NIL_VALUE && studentMap[first]) {
+          points[studentMap[first].team] += getPoints(1, g1);
+        } else if (first === NIL_VALUE && g1) {
+          // Only grade for 1st place, assign to "No Team" or skip
+          // If you want to show these points somewhere, you can add a "No Team" or "Grade Only" bucket
+        }
+        if (second && second !== NIL_VALUE && studentMap[second]) {
+          points[studentMap[second].team] += getPoints(2, g2);
+        } else if (second === NIL_VALUE && g2) {
+          // Only grade for 2nd place
+        }
+        if (third && third !== NIL_VALUE && studentMap[third]) {
+          points[studentMap[third].team] += getPoints(3, g3);
+        } else if (third === NIL_VALUE && g3) {
+          // Only grade for 3rd place
+        }
+      });
+      return points;
+    }
+    
+    // --- Category Points Calculation ---
+    function calculateCategoryPoints() {
+      const uniqueCategories = [...new Set(state.programs.map(p => p.category))];
+      const points = {};
+      uniqueCategories.forEach(cat => {
+        points[cat] = Object.fromEntries([...new Set(state.students.map(s => s.team))].map(t => [t, 0]));
+      });
+
+      const studentMap = Object.fromEntries(state.students.map(s => [s.id, s]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+        const category = p.category;
+
+        if (first && first !== NIL_VALUE && studentMap[first]) {
+          points[category][studentMap[first].team] += getPoints(1, g1);
+        }
+        if (second && second !== NIL_VALUE && studentMap[second]) {
+          points[category][studentMap[second].team] += getPoints(2, g2);
+        }
+        if (third && third !== NIL_VALUE && studentMap[third]) {
+          points[category][studentMap[third].team] += getPoints(3, g3);
+        }
+      });
+
+      return points;
+    }
+    
+    // --- Top Performers Calculation ---
+    function calculateTopPerformers() {
+      const points = Object.fromEntries(state.students.map(s => [s.id, 0]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+        if (first && first !== NIL_VALUE) points[first] += getPoints(1, g1);
+        if (second && second !== NIL_VALUE) points[second] += getPoints(2, g2);
+        if (third && third !== NIL_VALUE) points[third] += getPoints(3, g3);
+        // Only grade: not assigned to any student
+      });
+
+      const sorted = Object.entries(points)
+        .map(([id, pts]) => ({ id, pts }))
+        .sort((a, b) => b.pts - a.pts);
+
+      return sorted.slice(0, 5); // Top 5
+    }
+    
+    // --- Student Card Points Calculation ---
+    function renderStudents() {
+      const grid = byId('studentsGrid');
+      grid.innerHTML = '';
+      // Precompute placements per student
+      const placementsByStudent = {};
+      state.students.forEach(s => placementsByStudent[s.id] = []);
+    
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+        if (first && first !== NIL_VALUE) placementsByStudent[first].push({ program: p.name, pos: 1, grade: g1 });
+        if (second && second !== NIL_VALUE) placementsByStudent[second].push({ program: p.name, pos: 2, grade: g2 });
+        if (third && third !== NIL_VALUE) placementsByStudent[third].push({ program: p.name, pos: 3, grade: g3 });
+      });
+    
+      state.students.forEach(s => {
+        const totalPoints = (placementsByStudent[s.id] || []).reduce((acc, rec) => {
+          return acc + getPoints(rec.pos, rec.grade);
+        }, 0);
+    
+        const card = document.createElement('div');
+        card.className = 'student-card';
+        card.innerHTML = `
+          <div class="student-name">${s.name}</div>
+          <div class="student-meta">Ad No: ${s.id} • ${s.team} • ${placementsByStudent[s.id].length} placements</div>
+          <div class="student-points">${totalPoints} pts</div>
+          <div class="panel" style="display:none;">
+            ${placementsByStudent[s.id].length ? placementsByStudent[s.id].map(r => {
+              const cls = r.pos === 1 ? 'first' : r.pos === 2 ? 'second' : 'third';
+              let gradeBadge = '';
+              if (r.grade && r.grade !== '') {
+                gradeBadge = `<span class="grade-badge grade-${r.grade.toLowerCase()}">${r.grade}</span>`;
+              }
+              return `<div><span class="pos ${cls}">${r.pos === 1 ? '1st' : r.pos === 2 ? '2nd' : '3rd'}</span> ${r.program} ${gradeBadge}</div>`;
+            }).join('') : '<div class="muted">No placements yet.</div>'}
+          </div>
+        `;
+        grid.appendChild(card);
+    
+        card.addEventListener('click', () => {
+          const panel = card.querySelector('.panel');
+          panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        });
+      });
+    }
+    
+    // ...existing code...
+    const NIL_VALUE = 'NIL'; // Constant for Nil value
+
+    // --- YOUR SPECIFIC DATA FROM EXCEL ---
+    // Extracted from GALAX (1).xlsx
+    const SAMPLE_STUDENTS_DATA = [
+      ["P JIYAD EBRAHIM", "vega", 615],
+      ["MUSTHAFA M.S", "vega", 614],
+      ["ISMAYIL E.K", "vega", 643],
+      ["HIBATHU RAHMAN", "antreace", 627],
+      ["ADHIL K.K ", "sirius", 653],
+      ["ASHFAQUE A.P", "vega", 636],
+      ["ASIF SAVAD", "vega", 616],
+      ["E.A MUHAMMED HASAN", "sirius ", 628],
+      ["NASEEF A.N", "antreas", 619],
+      ["BASITH P.K", "antreas", 617],
+      ["JALALUDHEEN", "sirius", 645],
+      ["AMEEN P", "sirus", 647],
+      ["MIRSHAD M.P", "antreas", 639],
+      [" JAMSHID P.S", "sirius", 634],
+      ["SHAYAN E.S", "sirius", 620],
+      ["ADHIL K.M", "antreas", 657],
+      ["SHIBIN N.K", "sirius", 623],
+      ["DANISH A.T", "sirius", 624],
+      ["ADHIL M", "vega", 638],
+      ["ANSIL P.S", "sirius", 626],
+      ["THOUFEEQUE", "sirius", 629],
+      ["SABEEH E.K", "antreas", 642],
+      ["SUHAIL P.H", "antreas", 618],
+      ["ISMAYIL T.S", "vega", 649],
+      ["FADHIL T.K", "antreas", 633],
+      ["YASEEN T", "vega", 611],
+      ["SAHIL T.S", "antreas", 635],
+      ["HAMDAN P", "antreas", 652],
+      ["FAIROOZ RAHMAN", "sirius", 625],
+      ["ADHIL SHAHZAD", "vega", 650],
+      ["ASHMIL ", "sirius", 600],
+      ["AMEEN FATHAH", "antreas", 621],
+      [" NIYAS K", "sirius", 651],
+      ["SWALIH C.P", "vega", 586],
+      ["UWAIS E.U", "vega", 648],
+      ["RAZI AYMEN", "antreas", 592],
+      ["NISHAN", "vega", 595]
+    ];
+
+    // Clean up the student data - fix team names and trim whitespace
+    const cleanStudentData = SAMPLE_STUDENTS_DATA.map(([name, team, id]) => {
+      // Clean team names - normalize variations
+      const normalizedTeam = team.trim().toLowerCase();
+      let teamName = "";
+      if (normalizedTeam === "vega") teamName = "Vega";
+      else if (normalizedTeam === "antreace" || normalizedTeam === "antreas") teamName = "Antrece";
+      else if (normalizedTeam === "sirius " || normalizedTeam === "sirus" || normalizedTeam === "sirius") teamName = "Sirius";
+      else teamName = normalizedTeam.charAt(0).toUpperCase() + normalizedTeam.slice(1);
+      
+      return {
+        name: name.trim(),
+        team: teamName,
+        id: id.toString() // Convert to string for consistency
+      };
+    });
+
+    // Your Specific Programs (from Book1.xlsx and Book2.xlsx)
+    // Format: { name: "Program Name", category: "Category" }
+    const YOUR_PROGRAMS = [
+        { name: "ḤIFẒ & QIRĀʾAH", category: "Arabic" },
+        { name: "WaʿZ", category: "Arabic" },
+        { name: "SPEECH ARB", category: "Arabic" },
+        { name: "ESSAY ARB", category: "Arabic" },
+        { name: "POEM ARB", category: "Arabic" },
+        { name: "SHORT STORY ARB", category: "Arabic" },
+        { name: "SPEECH URD", category: "Urdu" },
+        { name: "ESSAY URD", category: "Urdu" },
+        { name: "POEM URD", category: "Urdu" },
+        { name: "SHORT STORY URD", category: "Urdu" },
+        { name: "SONG URD", category: "Urdu" },
+        { name: "SPEECH ENG", category: "English" },
+        { name: "ESSAY ENG", category: "English" },
+        { name: "POEM ENG", category: "English" },
+        { name: "SHORT STORY ENG", category: "English" },
+        { name: "SONG ENG", category: "English" },
+        { name: "SPEECH MLM", category: "Malayalam" },
+        { name: "POEM MLM", category: "Malayalam" },
+        { name: "SHORT STORY MLM", category: "Malayalam" },
+        { name: "PADAPPATTU", category: "Malayalam" },
+        { name: "SONG ARB", category: "Arabic" },
+        { name: "PADHYAPARAYANAM", category: "Malayalam" },
+        { name: "ORU NIMISHAM", category: "Malayalam" },
+        { name: "HISTORY TALK", category: "General" },
+        { name: "GROUP SPEECH & SONG", category: "Group" }, // Combined from Book 2
+        { name: "GROUP SONG", category: "Group" },
+        { name: "QAWWALI", category: "Group" },
+        { name: "MUSHA'ARA", category: "Group" },
+        { name: "ACRYLIC PAINTING", category: "General" },
+        { name: "MATH TALENT", category: "General" },
+        { name: "GK QUIZ", category: "General" },
+        { name: "GRAMMAR QUIZ", category: "General" },
+        { name: "SCIENCE MASTER", category: "General" },
+        { name: "POSTER DESIGNING DIGITAL", category: "General" }
+    ];
+
+    // Local Storage
+    const STORAGE_KEY = 'galaxia_data_v3'; // Updated key to avoid conflicts
+
+    function saveData(data) { 
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); 
+    }
+    
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      try { 
+        return JSON.parse(raw); 
+      } catch (e) { 
+        console.error("Error loading ", e); 
+        return null; 
+      }
+    }
+
+    function generateInitialData() {
+      // Create students with their actual Ad No from Excel and cleaned teams
+      const students = cleanStudentData.map((student, idx) => {
+        return {
+          id: student.id, // Use the Ad No from Excel
+          name: student.name,
+          team: student.team
+        };
+      });
+
+      // Create programs with Nil winners initially and grade options (A/B)
+      const programs = YOUR_PROGRAMS.map((p, idx) => {
+        return {
+          id: `p${idx + 1}`,
+          name: p.name,
+          category: p.category,
+          placements: {
+            first: NIL_VALUE,
+            second: NIL_VALUE,
+            third: NIL_VALUE
+          },
+          grades: {
+            first: '',
+            second: '',
+            third: ''
+          }
+        };
+      });
+
+      return { students, programs };
+    }
+
+    function randomDistinctIndices(n, k) {
+      if (k > n) k = n;
+      const arr = Array.from({ length: n }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr.slice(0, k);
+    }
+
+    // State
+    let state = loadData();
+    if (!state) {
+      state = generateInitialData();
+      saveData(state);
+    }
+
+    let adminLoggedIn = false;
+
+    // DOM Helpers
+    function byId(id) { return document.getElementById(id); }
+    function qs(sel, root = document) { return root.querySelector(sel); }
+    function qsa(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
+
+    // Utility Functions
+    function getStudentNameById(studentId) {
+         if (!studentId || studentId === NIL_VALUE) return 'Nil';
+         const student = state.students.find(s => s.id === studentId);
+         return student ? student.name : 'Unknown';
+    }
+
+    function getStudentById(studentId) {
+      if (!studentId || studentId === NIL_VALUE) return null;
+      return state.students.find(s => s.id === studentId);
+    }
+
+    function calculateTeamPoints() {
+      // Initialize points for each team
+      const points = Object.fromEntries([...new Set(state.students.map(s => s.team))].map(t => [t, 0]));
+      // Map student ID to student object for quick lookup
+      const studentMap = Object.fromEntries(state.students.map(s => [s.id, s]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        // Award points only if a valid student ID is present and not NIL
+        if (first && first !== NIL_VALUE && studentMap[first]) {
+            points[studentMap[first].team] += FIRST_POINTS;
+        } else if (first === NIL_VALUE && g1) {
+          // Only grade for 1st place, assign to "No Team" or skip
+          // If you want to show these points somewhere, you can add a "No Team" or "Grade Only" bucket
+        }
+        if (second && second !== NIL_VALUE && studentMap[second]) {
+            points[studentMap[second].team] += SECOND_POINTS;
+        } else if (second === NIL_VALUE && g2) {
+          // Only grade for 2nd place
+        }
+        if (third && third !== NIL_VALUE && studentMap[third]) {
+            points[studentMap[third].team] += THIRD_POINTS;
+        } else if (third === NIL_VALUE && g3) {
+          // Only grade for 3rd place
+        }
+      });
+      return points;
+    }
+
+    function calculateCategoryPoints() {
+      // Get unique categories from programs
+      const uniqueCategories = [...new Set(state.programs.map(p => p.category))];
+      // Initialize points structure: { categoryName: { teamName: points } }
+      const points = {};
+      uniqueCategories.forEach(cat => {
+        points[cat] = Object.fromEntries([...new Set(state.students.map(s => s.team))].map(t => [t, 0]));
+      });
+
+      const studentMap = Object.fromEntries(state.students.map(s => [s.id, s]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const category = p.category;
+
+        if (first && first !== NIL_VALUE && studentMap[first]) {
+            points[category][studentMap[first].team] += FIRST_POINTS;
+        }
+        if (second && second !== NIL_VALUE && studentMap[second]) {
+            points[category][studentMap[second].team] += SECOND_POINTS;
+        }
+        if (third && third !== NIL_VALUE && studentMap[third]) {
+            points[category][studentMap[third].team] += THIRD_POINTS;
+        }
+      });
+
+      return points;
+    }
+
+    function calculateTopPerformers() {
+      // Initialize points for each student ID
+      const points = Object.fromEntries(state.students.map(s => [s.id, 0]));
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+
+        if (first && first !== NIL_VALUE) points[first] += getPoints(1, g1);
+        if (second && second !== NIL_VALUE) points[second] += getPoints(2, g2);
+        if (third && third !== NIL_VALUE) points[third] += getPoints(3, g3);
+        // Only grade: not assigned to any student
+      });
+
+      // Convert to array, sort, and take top 5
+      const sorted = Object.entries(points)
+        .map(([id, pts]) => ({ id, pts }))
+        .sort((a, b) => b.pts - a.pts);
+
+      return sorted.slice(0, 5); // Top 5
+    }
+
+    // Renderers
+    function renderLeaderboard() {
+      const container = byId('leaderboard');
+      container.innerHTML = '';
+      const points = calculateTeamPoints();
+      // Sort teams by points descending
+      const sortedTeams = Object.entries(points)
+        .sort(([,a], [,b]) => b - a)
+        .map(([team]) => team);
+
+      sortedTeams.forEach((team, index) => {
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        card.innerHTML = `
+          <div class="name">${team}</div>
+          <div class="position">#${index + 1}</div>
+          <div class="points">${points[team]} pts</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPrograms(filterText = '') {
+      const tbody = byId('programsTbody');
+      tbody.innerHTML = '';
+      const search = (filterText || '').toLowerCase();
+      state.programs.forEach((p, idx) => {
+        const firstName = getStudentNameById(p.placements.first);
+        const secondName = getStudentNameById(p.placements.second);
+        const thirdName = getStudentNameById(p.placements.third);
+
+        const rowText = (p.name + ' ' + p.category + ' ' + firstName + ' ' + secondName + ' ' + thirdName).toLowerCase();
+        if (search && !rowText.includes(search)) return;
+
+        const tr = document.createElement('tr');
+        
+        // Format the winner display with grade badges
+        let firstDisplay = firstName;
+        if (p.grades.first && p.grades.first !== '') {
+          firstDisplay += `<span class="grade-badge grade-${p.grades.first.toLowerCase()}">${p.grades.first}</span>`;
+          firstDisplay += `<span class="grade-badge grade-${p.grades.first.toLowerCase()}">${p.grades.first}</span>`;
+        }
+        
+        let secondDisplay = secondName;
+        if (p.grades.second && p.grades.second !== '') {
+          secondDisplay += `<span class="grade-badge grade-${p.grades.second.toLowerCase()}">${p.grades.second}</span>`;
+        }
+        
+        let thirdDisplay = thirdName;
+        if (p.grades.third && p.grades.third !== '') {
+          thirdDisplay += `<span class="grade-badge grade-${p.grades.third.toLowerCase()}">${p.grades.third}</span>`;
+        }
+
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${p.name}</td>
+          <td>${p.category}</td>
+          <td>${firstDisplay} / ${secondDisplay} / ${thirdDisplay}</td>
+          <td><button class="edit-btn" data-pid="${p.id}">Edit</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      qsa('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault(); // Prevent default link behavior
+          const pid = btn.getAttribute('data-pid');
+          if (!adminLoggedIn) {
+            alert('Admin only: please login to edit results.');
+            return;
+          }
+          openEditModal(pid);
+        });
+      });
+    }
+
+    function renderStudents() {
+      const grid = byId('studentsGrid');
+      grid.innerHTML = '';
+      // Precompute placements per student
+      const placementsByStudent = {};
+      state.students.forEach(s => placementsByStudent[s.id] = []);
+
+      state.programs.forEach(p => {
+        const { first, second, third } = p.placements;
+        const { first: g1, second: g2, third: g3 } = p.grades;
+        if (first && first !== NIL_VALUE) placementsByStudent[first].push({ program: p.name, pos: 1, grade: g1 });
+        if (second && second !== NIL_VALUE) placementsByStudent[second].push({ program: p.name, pos: 2, grade: g2 });
+        if (third && third !== NIL_VALUE) placementsByStudent[third].push({ program: p.name, pos: 3, grade: g3 });
+      });
+
+      state.students.forEach(s => {
+        const totalPoints = (placementsByStudent[s.id] || []).reduce((acc, rec) => {
+          return acc + getPoints(rec.pos, rec.grade);
+        }, 0);
+
+        const card = document.createElement('div');
+        card.className = 'student-card';
+        card.innerHTML = `
+          <div class="student-name">${s.name}</div>
+          <div class="student-meta">Ad No: ${s.id} • ${s.team} • ${placementsByStudent[s.id].length} placements</div>
+          <div class="student-points">${totalPoints} pts</div>
+          <div class="panel" style="display:none;">
+            ${placementsByStudent[s.id].length ? placementsByStudent[s.id].map(r => {
+              const cls = r.pos === 1 ? 'first' : r.pos === 2 ? 'second' : 'third';
+              let gradeBadge = '';
+              if (r.grade && r.grade !== '') {
+                gradeBadge = `<span class="grade-badge grade-${r.grade.toLowerCase()}">${r.grade}</span>`;
+              }
+              return `<div><span class="pos ${cls}">${r.pos === 1 ? '1st' : r.pos === 2 ? '2nd' : '3rd'}</span> ${r.program} ${gradeBadge}</div>`;
+            }).join('') : '<div class="muted">No placements yet.</div>'}
+          </div>
+        `;
+        grid.appendChild(card);
+
+        card.addEventListener('click', () => {
+          const panel = card.querySelector('.panel');
+          panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        });
+      });
+    }
+
+     // Simplified Latest Result Renderer (shows first program with results, or a random one if none)
+    function renderLatestResult() {
+        const container = byId('latestResult');
+        if (!container) return; // Safety check
+
+        // Find the first program with non-NIL results
+        let latestProgram = state.programs.find(p => 
+            p.placements.first !== NIL_VALUE || 
+            p.placements.second !== NIL_VALUE || 
+            p.placements.third !== NIL_VALUE
+        );
+
+        // If no program has results, pick a random one
+        if (!latestProgram) {
+            const randomIndex = Math.floor(Math.random() * state.programs.length);
+            latestProgram = state.programs[randomIndex];
+        }
+
+        const firstName = getStudentNameById(latestProgram.placements.first);
+        const secondName = getStudentNameById(latestProgram.placements.second);
+        const thirdName = getStudentNameById(latestProgram.placements.third);
+
+        // Format with grade badges
+        let firstDisplay = firstName;
+        if (latestProgram.grades.first && latestProgram.grades.first !== '') {
+          firstDisplay += `<span class="grade-badge grade-${latestProgram.grades.first.toLowerCase()}">${latestProgram.grades.first}</span>`;
+        }
+        
+        let secondDisplay = secondName;
+        if (latestProgram.grades.second && latestProgram.grades.second !== '') {
+          secondDisplay += `<span class="grade-badge grade-${latestProgram.grades.second.toLowerCase()}">${latestProgram.grades.second}</span>`;
+        }
+        
+        let thirdDisplay = thirdName;
+        if (latestProgram.grades.third && latestProgram.grades.third !== '') {
+          thirdDisplay += `<span class="grade-badge grade-${latestProgram.grades.third.toLowerCase()}">${latestProgram.grades.third}</span>`;
+        }
+
+        container.querySelector('.program-name').textContent = latestProgram.name;
+        container.querySelector('.winners').innerHTML = `
+            1st: ${firstDisplay}<br>
+            2nd: ${secondDisplay}<br>
+            3rd: ${thirdDisplay}
+        `;
+    }
+
+    function renderAllRoundToppers() {
+        const container = byId('toppers');
+        container.innerHTML = '';
+        const topPerformers = calculateTopPerformers();
+
+        topPerformers.forEach((performer, index) => {
+            const student = state.students.find(s => s.id === performer.id);
+            if (!student) return; // Safety check
+            
+            // Check if this student has any placements with grades
+            let highestGrade = '';
+            state.programs.forEach(p => {
+              if (p.placements.first === student.id && p.grades.first) highestGrade = p.grades.first;
+              if (p.placements.second === student.id && p.grades.second) highestGrade = p.grades.second;
+              if (p.placements.third === student.id && p.grades.third) highestGrade = p.grades.third;
+            });
+
+            const card = document.createElement('div');
+            card.className = 'topper-card';
+            card.innerHTML = `
+                <div class="name">${student.name}</div>
+                <div class="id">Ad No: ${student.id}</div>
+                <div class="points">${performer.pts} pts</div>
+                ${highestGrade ? `<div class="grade-badge grade-${highestGrade.toLowerCase()}">${highestGrade}</div>` : ''}
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function renderCategoryResults() {
+        const container = byId('categories');
+        container.innerHTML = '';
+        const categoryPoints = calculateCategoryPoints();
+
+        // Iterate through the unique categories from the programs
+        const uniqueCategories = [...new Set(state.programs.map(p => p.category))];
+        uniqueCategories.forEach(category => {
+            const catPoints = categoryPoints[category];
+            if (!catPoints) return; // Safety check
+
+            const catDiv = document.createElement('div');
+            catDiv.className = 'category-item';
+
+            const sortedTeams = Object.entries(catPoints)
+                .sort(([,a], [,b]) => b - a) // Sort by points descending
+                .map(([team]) => team);
+
+            let teamsHtml = '';
+            sortedTeams.forEach((team, index) => {
+                 teamsHtml += `
+                    <div class="category-team">
+                        <span>${index + 1}. ${team}</span>
+                        <span>${catPoints[team]} pts</span>
+                    </div>
+                 `;
+            });
+
+            catDiv.innerHTML = `
+                <h4>${category}</h4>
+                <div class="category-teams">
+                    ${teamsHtml}
+                </div>
+            `;
+            container.appendChild(catDiv);
+        });
+    }
+
+
+    function openEditModal(programId) {
+      const program = state.programs.find(p => p.id === programId);
+      if (!program) { alert('Program not found'); return; }
+
+      // Create options for selects
+      const studentOptions = state.students.map(s => 
+        `<option value="${s.id}" ${program.placements.first === s.id ? 'selected' : ''}>${s.name} (Ad No: ${s.id})</option>`
+      ).join('');
+      
+      const nilOption = `<option value="${NIL_VALUE}" ${program.placements.first === NIL_VALUE ? 'selected' : ''}>Nil (No Winner)</option>`;
+
+      const modalHtml = `
+        <div class="modal">
+          <h3>Edit Results — ${program.name}</h3>
+          <div class="row">
+            <div>
+              <label for="selFirst">1st Place:</label>
+              <select id="selFirst">
+                  <option value="">Select 1st Place</option>
+                  ${studentOptions}
+                  ${nilOption}
+              </select>
+              <select id="gradeFirst">
+                  <option value="">Select Grade</option>
+                  <option value="A" ${program.grades.first === 'A' ? 'selected' : ''}>A</option>
+                  <option value="B" ${program.grades.first === 'B' ? 'selected' : ''}>B</option>
+              </select>
+              <span id="onlyGradeFirst" style="display:none; color:#ff9800; font-size:0.85em;">Will count as "A grade only" or "B grade only" if grade is selected and winner is Nil.</span>
+            </div>
+            
+            <div>
+              <label for="selSecond">2nd Place:</label>
+              <select id="selSecond">
+                  <option value="">Select 2nd Place</option>
+                  ${studentOptions}
+                  ${nilOption}
+              </select>
+              <select id="gradeSecond">
+                  <option value="">Select Grade</option>
+                  <option value="A" ${program.grades.second === 'A' ? 'selected' : ''}>A</option>
+                  <option value="B" ${program.grades.second === 'B' ? 'selected' : ''}>B</option>
+              </select>
+              <span id="onlyGradeSecond" style="display:none; color:#ff9800; font-size:0.85em;">Will count as "A grade only" or "B grade only" if grade is selected and winner is Nil.</span>
+            </div>
+            
+            <div>
+              <label for="selThird">3rd Place:</label>
+              <select id="selThird">
+                  <option value="">Select 3rd Place</option>
+                  ${studentOptions}
+                  ${nilOption}
+              </select>
+              <select id="gradeThird">
+                  <option value="">Select Grade</option>
+                  <option value="A" ${program.grades.third === 'A' ? 'selected' : ''}>A</option>
+                  <option value="B" ${program.grades.third === 'B' ? 'selected' : ''}>B</option>
+              </select>
+              <span id="onlyGradeThird" style="display:none; color:#ff9800; font-size:0.85em;">Will count as "A grade only" or "B grade only" if grade is selected and winner is Nil.</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+            <button class="btn ghost" id="cancelEdit">Cancel</button>
+            <button class="btn" id="saveEdit">Save</button>
+          </div>
+        </div>
+      `;
+      const container = byId('modalContainer');
+      container.innerHTML = modalHtml;
+      container.style.display = 'flex';
+
+      byId('cancelEdit').addEventListener('click', closeModal);
+      byId('modalContainer').addEventListener('click', (e) => {
+        if (e.target.id === 'modalContainer') closeModal();
+      });
+
+      byId('saveEdit').addEventListener('click', () => {
+        // Get selected values
+        const first = byId('selFirst').value;
+        const second = byId('selSecond').value;
+        const third = byId('selThird').value;
+        
+        const gradeFirst = byId('gradeFirst').value;
+        const gradeSecond = byId('gradeSecond').value;
+        const gradeThird = byId('gradeThird').value;
+
+        // Validation: Check for distinct non-NIL values
+        const nonNilValues = [first, second, third].filter(v => v && v !== NIL_VALUE);
+        const uniqueNonNilValues = [...new Set(nonNilValues)];
+        if (nonNilValues.length !== uniqueNonNilValues.length) {
+          alert('Non-Nil winners must be different students.');
+          return;
+        }
+
+        // Update program placements and grades
+        program.placements = { first, second, third };
+        program.grades = { first: gradeFirst, second: gradeSecond, third: gradeThird };
+        saveData(state);
+      byId('modalContainer').innerHTML = '';
+    }
+
+    function openAdminLogin() {
+      const modalHtml = `
+        <div class="modal">
+          <h3>Admin Login</h3>
+          <p class="muted small">Enter the admin password to unlock editing (hardcoded)</p>
+          <div class="row">
+            <input id="adminPass" type="password" placeholder="Password" />
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+            <button class="btn ghost" id="adminCancel">Cancel</button>
+            <button class="btn" id="adminLogin">Login</button>
+          </div>
+        </div>
+      `;
+      const container = byId('modalContainer');
+      container.innerHTML = modalHtml;
+      container.style.display = 'flex';
+
+      byId('adminCancel').addEventListener('click', closeModal);
+      byId('modalContainer').addEventListener('click', (e) => {
+        if (e.target.id === 'modalContainer') closeModal();
+      });
+
+      byId('adminLogin').addEventListener('click', () => {
+        const value = byId('adminPass').value.trim();
+        if (value === ADMIN_PASSWORD) {
+          adminLoggedIn = true;
+          closeModal();
+          refreshAll();
+          // Show the "Set All to Nil" button
+          const setAllNilBtn = byId('setAllNil');
+          if (setAllNilBtn) {
+              setAllNilBtn.style.display = 'inline-block';
+          }
+          alert('Admin login successful. You can now edit results.');
+        } else {
+          alert('Wrong password.');
+        }
+      });
+    }
+
+    function resetData() {
+      if (!confirm('Reset all data to a new random sample? This will overwrite local data.')) return;
+      state = generateInitialData(); // This will reset programs to Nil
+      saveData(state);
+      adminLoggedIn = false;
+      refreshAll();
+      // Hide the "Set All to Nil" button
+      const setAllNilBtn = byId('setAllNil');
+      if (setAllNilBtn) {
+          setAllNilBtn.style.display = 'none';
+      }
+    }
+
+    // New function to set all program results to NIL
+    function setAllProgramsToNil() {
+        if (!confirm('Are you sure you want to set ALL program results to Nil? This will clear all current placements.')) {
+            return;
+        }
+
+        state.programs.forEach(program => {
+            program.placements = {
+                first: NIL_VALUE,
+                second: NIL_VALUE,
+                third: NIL_VALUE
+            };
+            program.grades = {
+                first: '',
+                second: '',
+                third: ''
+            };
+        });
+
+        saveData(state);
+        refreshAll();
+        alert('All program results have been set to Nil.');
+    }
+
+    function refreshAll() {
+      // Call all render functions to update the UI
+      renderPrograms(byId('programSearch')?.value || '');
+      renderStudents();
+      // Home page specific renders
+      if (byId('home').classList.contains('active')) {
+           renderLatestResult(); // Render latest result first
+           renderLeaderboard();
+           renderAllRoundToppers();
+           renderCategoryResults();
+      }
+    }
+
+    function showPage(pageId) {
+      qsa('.page').forEach(p => p.classList.remove('active'));
+      const pageToShow = byId(pageId);
+      if (pageToShow) {
+          pageToShow.classList.add('active');
+          // Refresh specific content when page is shown
+          if (pageId === 'home') {
+              renderLatestResult(); // Render latest result first
+              renderLeaderboard();
+              renderAllRoundToppers();
+              renderCategoryResults();
+          } else if (pageId === 'programs') {
+              renderPrograms(byId('programSearch')?.value || '');
+          } else if (pageId === 'students') {
+              renderStudents();
+          }
+      }
+      // Update active nav link
+      qsa('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('data-page') === pageId));
+    }
+
+    // Initialize UI
+    function initUI() {
+      qsa('[data-page]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = el.getAttribute('data-page');
+          showPage(page);
+        });
+      });
+
+      byId('adminBtn').addEventListener('click', openAdminLogin);
+      const searchInput = byId('programSearch');
+      if (searchInput) {
+          searchInput.addEventListener('input', (e) => renderPrograms(e.target.value));
+      }
+      const resetBtn = byId('resetData');
+      if (resetBtn) {
+          resetBtn.addEventListener('click', resetData);
+      }
+      // Add event listener for the new "Set All to Nil" button
+      const setAllNilBtn = byId('setAllNil');
+      if (setAllNilBtn) {
+          setAllNilBtn.addEventListener('click', setAllProgramsToNil);
+      }
+    }
+
+    // Boot
+    initUI();
+    refreshAll(); // Initial render of all sections
+
+    window.GALAXIA = {
+      state,
+      save: () => saveData(state),
+      recalc: () => refreshAll()
+    };
+  </script>
+</body>
+</html>
